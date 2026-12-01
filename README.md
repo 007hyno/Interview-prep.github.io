@@ -1,28 +1,12 @@
-# Quick Interview Revision App
+# Quick Interview Revision App (v3 — All-Round Service-Based + Bonus Product Bank)
 
-A lightweight, static flashcard web application designed for GitHub Pages.
+A lightweight, static flashcard web application designed for GitHub Pages with 64 curated questions tailored for service-based technical/managerial interviews plus a bonus section for product-style system design & DSA.
 
-## Features
-- **Zero Repetition:** Uses Fisher-Yates shuffling + `localStorage` tracking so questions never repeat until the entire category pool is completed.
-- **Resume-Tailored Hints:** Collapsible keyword hints mapped directly to your projects and experience.
-- **Keyboard Shortcuts:** Press `Space` or `Right Arrow` for the next question, and `H` to toggle hints.
-
-## How to Deploy on GitHub Pages
-1. Create a new repository on GitHub (e.g., `interview-prep`).
-2. Upload `index.html`, `style.css`, `data.js`, and `app.js` to the root of the repository.
-3. Go to **Settings > Pages**.
-4. Under **Build and deployment > Source**, select **Deploy from a branch**, choose `main` and `/ (root)`, then click **Save**.
-5. Your app will be live at `https://007hyno.github.io/interview-prep/`.
-
-## Adding More Questions
-Open `data.js` and add new objects to any category array (or add a new category key):
-```js
-{
-  id: "java-7",
-  question: "Your question here?",
-  hints: [
-    "Keyword 1",
-    "Resume project anchor"
-  ]
-}
-```
+## Question Bank Sections (64 Questions)
+1. **Core Java Essentials (14):** OOP pillars, Abstract Class vs Interface, String immutability, `equals`/`hashCode`, Collections (`ArrayList`, `HashMap`, `TreeSet`), Exceptions, Java 8 Streams/Optional, Multithreading, Stack vs Heap.
+2. **Spring Boot & REST APIs (12):** Auto-configuration, IoC/DI, stereotype annotations, HTTP methods & status codes, `@PathVariable`/`@RequestParam`/`@RequestBody`, `@RestControllerAdvice`, Bean scopes, `@Transactional`, JPA/Hibernate & N+1, `@Scheduled`, Profiles.
+3. **SQL & Databases (9):** Joins, `WHERE` vs `HAVING`, 2nd highest salary & duplicates, `DELETE`/`TRUNCATE`/`DROP`, Keys, Clustered vs Non-Clustered Indexes, Stored Procedures vs Functions, Normalization & ACID, `UNION` vs `UNION ALL`.
+4. **Support, Tools & SDLC (7):** Batch job & alert troubleshooting, ITIL (Incident/Problem/Change), P1 weekend validations, Git workflows, Agile Scrum, Docker basics, Linux commands.
+5. **Coding & Logic — Service-Based (8):** Character/word frequency, first non-repeating char, Anagram/Palindrome, reverse words/Linked List, second largest/missing number, balanced parentheses, Java 8 Stream filtering/sorting, Binary Search.
+6. **HR & Managerial (6):** Self-introduction, role switch narrative, automation value-add, shift/client handling, strengths/weaknesses, relocation/flexibility.
+7. **Bonus: Product & System Design (6):** Async file processing server architecture, LRU Cache, Redis caching, Message Queues, Floyd's cycle detection, Idempotent REST APIs.

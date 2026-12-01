@@ -63,15 +63,18 @@ function shuffleArray(arr) {
 function renderCategories() {
   categoryGrid.innerHTML = "";
   Object.entries(QUESTION_BANK).forEach(([key, category]) => {
-    const seenCount = getSeenIds(key).length;
+    const validIds = new Set(category.questions.map((q) => q.id));
+    const seenCount = getSeenIds(key).filter((id) => validIds.has(id)).length;
     const totalCount = category.questions.length;
 
     const btn = document.createElement("button");
     btn.className = "category-card";
     btn.innerHTML = `
-      <h3>${category.label}</h3>
-      <p>${category.description}</p>
-      <p style="margin-top: 0.75rem; color: var(--accent); font-weight: 500;">
+      <div>
+        <h3>${category.label}</h3>
+        <p>${category.description}</p>
+      </div>
+      <p style="margin-top: 0.85rem; color: var(--accent); font-weight: 500;">
         ${seenCount}/${totalCount} completed
       </p>
     `;
@@ -98,7 +101,8 @@ function startCategory(categoryKey) {
 function loadNextQuestion() {
   const category = QUESTION_BANK[currentCategoryKey];
   const totalCount = category.questions.length;
-  const seenIds = getSeenIds(currentCategoryKey);
+  const validIds = new Set(category.questions.map((q) => q.id));
+  let seenIds = getSeenIds(currentCategoryKey).filter((id) => validIds.has(id));
 
   // Collapse hint drawer on every new question
   hintDrawer.classList.add("hidden");
@@ -119,7 +123,6 @@ function loadNextQuestion() {
 
   currentQuestion = sessionQueue.pop();
 
-  // Mark current question as seen immediately so refresh won't repeat it
   if (!seenIds.includes(currentQuestion.id)) {
     seenIds.push(currentQuestion.id);
     saveSeenIds(currentCategoryKey, seenIds);
