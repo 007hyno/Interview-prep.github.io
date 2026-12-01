@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quick Interview Revision</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Quick Revision</h1>
+      <p class="subtitle">Select a topic to start non-repeating interview flashcards</p>
+    </header>
+
+    <!-- Category Selection View -->
+    <main id="category-view" class="view active">
+      <div id="category-grid" class="category-grid"></div>
+    </main>
+
+    <!-- Flashcard Practice View -->
+    <main id="practice-view" class="view">
+      <div class="top-bar">
+        <button id="back-btn" class="btn btn-secondary">&larr; Categories</button>
+        <span id="category-badge" class="badge"></span>
+        <span id="progress-text" class="progress-text"></span>
+      </div>
+
+      <div id="question-card" class="card">
+        <div id="question-content">
+          <p id="question-text" class="question-text"></p>
+
+          <div class="hint-wrapper">
+            <button id="hint-toggle-btn" class="btn btn-hint" aria-expanded="false">
+              <span>Show Resume Hint</span>
+              <span class="chevron">&#9662;</span>
+            </button>
+            <div id="hint-drawer" class="hint-drawer hidden">
+              <ul id="hint-list"></ul>
+            </div>
+          </div>
+        </div>
+
+        <div id="completed-content" class="completed-state hidden">
+          <h2>All Questions Covered!</h2>
+          <p>You have gone through every question in this category without repetition.</p>
+          <button id="reset-category-btn" class="btn btn-primary">Reset &amp; Shuffle Pool</button>
+        </div>
+      </div>
+
+      <div id="controls-bar" class="controls-bar">
+        <button id="next-btn" class="btn btn-primary">Next Question &rarr;</button>
+      </div>
+      <p class="shortcut-tip">Tip: Press <kbd>Space</kbd> or <kbd>&rarr;</kbd> for next question, <kbd>H</kbd> for hint</p>
+    </main>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
