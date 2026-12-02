@@ -411,7 +411,7 @@ const QUESTION_BANK = {
         id: "code-4",
         question: "How do you reverse words in a sentence or reverse a Linked List?",
         hints: [
-          "Reverse words: trim(), split("\\s+"), iterate backwards appending to StringBuilder",
+          "Reverse words: trim(), split('\\s+'), iterate backwards appending to StringBuilder",
           "Reverse Linked List: three pointers (prev = null, curr = head, next) iterating until curr == null"
         ]
       },
@@ -435,7 +435,7 @@ const QUESTION_BANK = {
         id: "code-7",
         question: "Write/explain Java 8 Stream logic to filter employees by department and sort by salary descending.",
         hints: [
-          "employees.stream().filter(e -> "IT".equals(e.getDept())).sorted(Comparator.comparing(Employee::getSalary).reversed()).toList()"
+          "employees.stream().filter(e -> 'IT'.equals(e.getDept())).sorted(Comparator.comparing(Employee::getSalary).reversed()).toList()"
         ]
       },
       {
